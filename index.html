@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐丁 - 手语识别项目</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+        h2 { color: #666; margin-top: 30px; }
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        video { width: 100%; max-width: 640px; display: block; margin: 10px 0; }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .tech-item {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <h1>徐丁 — 手语识别项目</h1>
+        <p>基于 MediaPipe + 图卷积网络的中文手语（CSL）实时识别系统</p>
+    </div>
+
+    <div class="section">
+        <h2>个人介绍</h2>
+        <p>我是徐丁，一名对AI+手语识别感兴趣的学习者。这个项目的目标是让计算机能够理解中文手语，帮助听障人士更顺畅地进行日常交流。</p>
+    </div>
+
+    <div class="section">
+        <h2>Demo 演示</h2>
+        <video controls>
+            <source src="demo.mp4" type="video/mp4">
+            您的浏览器不支持视频播放
+        </video>
+    </div>
+
+    <div class="section">
+        <h2>技术方案</h2>
+        <p><strong>数据流：</strong>摄像头 → 10秒视频 → MediaPipe Holistic 骨架提取 → 滑动窗口推理 → DeepSeek 组合成句</p>
+        <div class="tech-stack">
+            <span class="tech-item">OpenHands</span>
+            <span class="tech-item">MediaPipe Holistic</span>
+            <span class="tech-item">Decoupled GCN</span>
+            <span class="tech-item">PyTorch</span>
+            <span class="tech-item">DeepSeek API</span>
+            <span class="tech-item">CSL 500词</span>
+        </div>
+        <ul>
+            <li>基于 <strong>OpenHands</strong> 手语识别框架（<a href="https://github.com/AI4Bharat/OpenHands/tree/main" target="_blank">github.com/AI4Bharat/OpenHands/tree/main</a>）</li>
+            <li>使用预训练的 Decoupled GCN 模型，在 CSL（中文手语）500词数据集上训练</li>
+            <li>MediaPipe Holistic 实时提取全身 + 双手 + 面部共 75 个关键点，选取 27 个关键点分类</li>
+            <li>滑动窗口 + 置信度过滤 + 去重，从连续视频中提取有效手势</li>
+            <li>DeepSeek API 将识别出的词语组合成通顺的日常短句</li>
+        </ul>
+    </div>
+</body>
+</html>
